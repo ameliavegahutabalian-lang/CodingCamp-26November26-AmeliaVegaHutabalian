@@ -1,0 +1,547 @@
+/* =====================================================================
+   Expense & Budget Visualizer — style.css
+   Clean, minimal, mobile-first stylesheet.
+   ===================================================================== */
+
+/* ── 1. CSS Custom Properties (variables) ──────────────────────────── */
+/* Light-mode defaults */
+:root {
+  /* Palette */
+  --clr-bg:          #f0f4f8;
+  --clr-surface:     #ffffff;
+  --clr-border:      #e2e8f0;
+  --clr-text:        #1a202c;
+  --clr-text-muted:  #718096;
+  --clr-primary:     #4f46e5;        /* indigo */
+  --clr-primary-hov: #4338ca;
+  --clr-danger:      #e53e3e;
+  --clr-danger-hov:  #c53030;
+  --clr-success:     #38a169;
+
+  /* Category badge colours */
+  --clr-food:        #f6ad55;
+  --clr-transport:   #63b3ed;
+  --clr-fun:         #b794f4;
+
+  /* Spacing & shape */
+  --radius:   0.75rem;
+  --shadow:   0 2px 8px rgba(0, 0, 0, 0.08);
+  --shadow-md:0 4px 16px rgba(0, 0, 0, 0.12);
+
+  /* Typography */
+  --font: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+/* Dark-mode overrides — toggled by adding class "dark" to <body> */
+body.dark {
+  --clr-bg:         #0f172a;
+  --clr-surface:    #1e293b;
+  --clr-border:     #334155;
+  --clr-text:       #f1f5f9;
+  --clr-text-muted: #94a3b8;
+  --clr-primary:    #818cf8;
+  --clr-primary-hov:#6366f1;
+  --clr-danger:     #fc8181;
+  --clr-danger-hov: #f56565;
+  --shadow:   0 2px 8px rgba(0, 0, 0, 0.4);
+  --shadow-md:0 4px 16px rgba(0, 0, 0, 0.5);
+}
+
+/* ── 2. Reset & Base ───────────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font);
+  background-color: var(--clr-bg);
+  color: var(--clr-text);
+  line-height: 1.6;
+  transition: background-color 0.3s, color 0.3s;
+  min-height: 100vh;
+}
+
+/* Visually hidden — for screen-reader-only labels */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ── 3. Layout Helpers ─────────────────────────────────────────────── */
+.container {
+  max-width: 760px;          /* comfortable reading width on desktop */
+  margin: 0 auto;
+  padding: 1.25rem 1rem 3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+/* ── 4. Header ─────────────────────────────────────────────────────── */
+.app-header {
+  background-color: var(--clr-surface);
+  border-bottom: 1px solid var(--clr-border);
+  box-shadow: var(--shadow);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  transition: background-color 0.3s;
+}
+
+.header-inner {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 0.85rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.header-title {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.logo-icon {
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.app-header h1 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--clr-text);
+}
+
+/* ── 5. Cards ──────────────────────────────────────────────────────── */
+.card {
+  background-color: var(--clr-surface);
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1.25rem 1.5rem;
+  transition: background-color 0.3s, border-color 0.3s;
+}
+
+.card-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--clr-text);
+  margin-bottom: 1rem;
+}
+
+/* ── 6. Balance Card ───────────────────────────────────────────────── */
+.balance-card {
+  text-align: center;
+  background: linear-gradient(135deg, var(--clr-primary) 0%, #7c3aed 100%);
+  border-color: transparent;
+  color: #ffffff;
+}
+
+.balance-label {
+  font-size: 0.85rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  opacity: 0.85;
+  margin-bottom: 0.4rem;
+}
+
+.balance-amount {
+  font-size: 2.5rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+/* ── 7. Form ───────────────────────────────────────────────────────── */
+.form-group {
+  margin-bottom: 1rem;
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 600;
+  margin-bottom: 0.4rem;
+  color: var(--clr-text);
+}
+
+.form-group input,
+.form-group select {
+  width: 100%;
+  padding: 0.65rem 0.85rem;
+  border: 1.5px solid var(--clr-border);
+  border-radius: 0.5rem;
+  background-color: var(--clr-bg);
+  color: var(--clr-text);
+  font-family: var(--font);
+  font-size: 0.95rem;
+  transition: border-color 0.2s, box-shadow 0.2s, background-color 0.3s;
+  appearance: auto;              /* keeps native select arrow */
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  outline: none;
+  border-color: var(--clr-primary);
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.18);
+}
+
+/* Remove number-input spin arrows to keep it clean */
+.form-group input[type="number"]::-webkit-inner-spin-button,
+.form-group input[type="number"]::-webkit-outer-spin-button {
+  opacity: 1;
+}
+
+/* Error message */
+.form-error {
+  background-color: #fff5f5;
+  border: 1px solid #feb2b2;
+  border-radius: 0.5rem;
+  color: var(--clr-danger);
+  font-size: 0.875rem;
+  padding: 0.65rem 0.9rem;
+  margin-bottom: 1rem;
+}
+
+body.dark .form-error {
+  background-color: rgba(229, 62, 62, 0.15);
+  border-color: var(--clr-danger);
+}
+
+/* ── 8. Buttons ────────────────────────────────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.65rem 1.1rem;
+  border: none;
+  border-radius: 0.5rem;
+  font-family: var(--font);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.1s, box-shadow 0.2s;
+  user-select: none;
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn-primary {
+  background-color: var(--clr-primary);
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  background-color: var(--clr-primary-hov);
+  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.35);
+}
+
+/* Full-width button */
+.btn-full {
+  width: 100%;
+  padding: 0.75rem 1.1rem;
+  font-size: 1rem;
+}
+
+/* Icon-only button (theme toggle) */
+.btn-icon {
+  background: none;
+  color: var(--clr-text);
+  font-size: 1.3rem;
+  padding: 0.35rem 0.5rem;
+  border-radius: 0.4rem;
+}
+
+.btn-icon:hover {
+  background-color: var(--clr-bg);
+}
+
+/* Delete button on each transaction */
+.btn-delete {
+  background-color: transparent;
+  color: var(--clr-danger);
+  border: 1.5px solid var(--clr-danger);
+  padding: 0.25rem 0.6rem; /* slightly tighter vertically (was 0.3rem 0.65rem) */
+  font-size: 0.73rem;     /* ~14px (was 0.8rem) */
+  border-radius: 0.4rem;
+  flex-shrink: 0;
+}
+
+.btn-delete:hover {
+  background-color: var(--clr-danger);
+  color: #ffffff;
+}
+
+/* ── 9. Monthly Summary ────────────────────────────────────────────── */
+.summary-controls {
+  margin-bottom: 0.85rem;
+}
+
+.month-input {
+  padding: 0.55rem 0.8rem;
+  border: 1.5px solid var(--clr-border);
+  border-radius: 0.5rem;
+  background-color: var(--clr-bg);
+  color: var(--clr-text);
+  font-family: var(--font);
+  font-size: 0.9rem;
+  transition: border-color 0.2s, background-color 0.3s;
+}
+
+.month-input:focus {
+  outline: none;
+  border-color: var(--clr-primary);
+}
+
+.summary-total {
+  font-size: 0.95rem;
+  color: var(--clr-text-muted);
+}
+
+.summary-total strong {
+  color: var(--clr-text);
+  font-size: 1.1rem;
+}
+
+/* ── 10. Pie Chart ─────────────────────────────────────────────────── */
+.chart-wrapper {
+  position: relative;
+  max-width: 300px;
+  margin: 0 auto;
+}
+
+/* ── 11. Transaction List ──────────────────────────────────────────── */
+.list-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+/* Remove .card-title margin when it's inside list-header */
+.list-header .card-title {
+  margin-bottom: 0;
+}
+
+.sort-select {
+  padding: 0.4rem 0.75rem;
+  border: 1.5px solid var(--clr-border);
+  border-radius: 0.5rem;
+  background-color: var(--clr-bg);
+  color: var(--clr-text);
+  font-family: var(--font);
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: border-color 0.2s, background-color 0.3s;
+}
+
+.sort-select:focus {
+  outline: none;
+  border-color: var(--clr-primary);
+}
+
+/* The <ul> itself */
+.transaction-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;           /* tighter gap between rows (was 0.6rem) */
+}
+
+/* Each transaction row */
+.transaction-item {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;            /* tighter internal gap between elements (was 0.75rem) */
+  padding: 0.6rem 0.85rem;/* more compact card (was 0.75rem 1rem) */
+  background-color: var(--clr-bg);
+  border: 1px solid var(--clr-border);
+  border-radius: 0.6rem;
+  transition: background-color 0.3s, border-color 0.3s;
+  animation: fadeSlideIn 0.25s ease;
+}
+
+/* Slide-in animation when a new transaction appears */
+@keyframes fadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Category colour dot */
+.transaction-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.dot-Food      { background-color: var(--clr-food); }
+.dot-Transport { background-color: var(--clr-transport); }
+.dot-Fun       { background-color: var(--clr-fun); }
+
+/* Text block inside each row */
+.transaction-info {
+  flex: 1;
+  min-width: 0;           /* prevents overflow on small screens */
+}
+
+.transaction-name {
+  font-weight: 600;
+  font-size: 0.75rem;        /* ~16px (was 0.95rem) */
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.transaction-meta {
+  font-size: 0.8125rem;   /* ~13px (was 0.8rem) */
+  color: var(--clr-text-muted);
+  margin-top: 0.1rem;
+}
+
+/* Amount */
+.transaction-amount {
+  font-weight: 700;
+  font-size: 0.87rem;        /* ~16px (was 0.95rem) */
+  color: var(--clr-danger);
+  flex-shrink: 0;
+}
+
+/* Category badge */
+.category-badge {
+  font-size: 0.45rem;     /* ~12px (was 0.72rem) */
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+
+.badge-Food      { background-color: rgba(246, 173, 85, 0.2);  color: #c05621; }
+.badge-Transport { background-color: rgba(99,  179, 237, 0.2); color: #2b6cb0; }
+.badge-Fun       { background-color: rgba(183, 148, 244, 0.2); color: #553c9a; }
+
+body.dark .badge-Food      { color: var(--clr-food); }
+body.dark .badge-Transport { color: var(--clr-transport); }
+body.dark .badge-Fun       { color: var(--clr-fun); }
+
+/* ── 12. Empty State ───────────────────────────────────────────────── */
+.empty-state {
+  text-align: center;
+  padding: 2rem 1rem;
+  color: var(--clr-text-muted);
+  font-size: 0.95rem;
+}
+
+.empty-icon {
+  display: block;
+  font-size: 2.5rem;
+  margin-bottom: 0.5rem;
+}
+
+/* Utility to hide an element */
+.hidden {
+  display: none !important;
+}
+
+/* ── 13. Footer ────────────────────────────────────────────────────── */
+.app-footer {
+  text-align: center;
+  padding: 1.5rem 1rem;
+  font-size: 0.8rem;
+  color: var(--clr-text-muted);
+  border-top: 1px solid var(--clr-border);
+}
+
+/* ── 14. Bottom Row — chart & list side by side ───────────────────── */
+
+/*
+  .bottom-row wraps the pie-chart card (left) and the transaction-list
+  card (right) so they sit in the same horizontal row on desktop.
+
+  Each child gets equal width with flex: 1, but the chart card has a
+  max-width so it never balloons into a huge disc on wide screens,
+  while the list card takes the remaining space.
+*/
+.bottom-row {
+  display: flex;
+  flex-direction: row;    /* side by side */
+  align-items: flex-start;/* cards align at the top, not stretched to equal height */
+  gap: 1.25rem;           /* same gap used everywhere else in .container */
+}
+
+/* Chart card: fixed visual weight, never too wide */
+.bottom-row .chart-card {
+  flex: 0 0 320px;        /* don't grow, don't shrink, start at 320 px */
+  min-width: 0;           /* prevents overflow if the viewport is tight */
+}
+
+/* List card: takes all the remaining space */
+.bottom-row .list-card {
+  flex: 1 1 0;
+  min-width: 0;           /* allows text truncation to work properly */
+}
+
+/* ── 15. Responsive Tweaks ─────────────────────────────────────────── */
+
+/* Stack cards vertically on tablets and phones */
+@media (max-width: 768px) {
+  .bottom-row {
+    flex-direction: column; /* chart on top, list below */
+  }
+
+  /* Let the chart card stretch to full width when stacked */
+  .bottom-row .chart-card {
+    flex: 1 1 auto;
+  }
+}
+
+/* Slightly larger tap targets on small phones */
+@media (max-width: 480px) {
+  .balance-amount {
+    font-size: 2rem;
+  }
+
+  .app-header h1 {
+    font-size: 0.95rem;
+  }
+
+  .transaction-item {
+    flex-wrap: wrap;
+  }
+
+  /* On very small screens, stack amount and delete button */
+  .transaction-amount,
+  .btn-delete {
+    margin-top: 0.25rem;
+  }
+}

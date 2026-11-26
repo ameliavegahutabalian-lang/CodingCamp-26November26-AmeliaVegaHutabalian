@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- Makes the page scale correctly on mobile devices -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Expense &amp; Budget Visualizer</title>
+
+    <!-- Our single stylesheet -->
+    <link rel="stylesheet" href="css/style.css" />
+
+    <!-- Chart.js from CDN — used for the spending pie chart -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  </head>
+
+  <body>
+    <!-- ───────────────────────────── HEADER ───────────────────────────── -->
+    <header class="app-header">
+      <div class="header-inner">
+        <div class="header-title">
+          <!-- Simple wallet emoji as a lightweight logo -->
+          <span class="logo-icon">💰</span>
+          <h1>Expense &amp; Budget Visualizer</h1>
+        </div>
+
+        <!-- Dark / Light mode toggle (optional feature C) -->
+        <button id="themeToggleBtn" class="btn btn-icon" aria-label="Toggle dark mode">
+          🌙
+        </button>
+      </div>
+    </header>
+
+    <!-- ─────────────────────────── MAIN LAYOUT ─────────────────────────── -->
+    <main class="container">
+
+      <!-- ── ROW 1: Total Balance card ── -->
+      <section class="card balance-card" aria-label="Total balance">
+        <p class="balance-label">Total Spending</p>
+        <p class="balance-amount" id="totalBalance">$0.00</p>
+      </section>
+
+      <!-- ── ROW 2: Add-Transaction Form card ── -->
+      <section class="card form-card" aria-label="Add a transaction">
+        <h2 class="card-title">Add Transaction</h2>
+
+        <!-- Error message box — hidden until validation fails -->
+        <div id="formError" class="form-error hidden" role="alert"></div>
+
+        <form id="transactionForm" novalidate>
+          <!-- Item Name -->
+          <div class="form-group">
+            <label for="itemName">Item Name</label>
+            <input
+              type="text"
+              id="itemName"
+              placeholder="e.g. Lunch, Bus fare…"
+              autocomplete="off"
+            />
+          </div>
+
+          <!-- Amount -->
+          <div class="form-group">
+            <label for="itemAmount">Amount ($)</label>
+            <input
+              type="number"
+              id="itemAmount"
+              placeholder="e.g. 12.50"
+              min="0.01"
+              step="0.01"
+            />
+          </div>
+
+          <!-- Category -->
+          <div class="form-group">
+            <label for="itemCategory">Category</label>
+            <select id="itemCategory">
+              <option value="">— Select a category —</option>
+              <option value="Food">🍔 Food</option>
+              <option value="Transport">🚌 Transport</option>
+              <option value="Fun">🎉 Fun</option>
+            </select>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-full">
+            + Add Transaction
+          </button>
+        </form>
+      </section>
+
+      <!-- ── ROW 3: Monthly Summary card (optional feature A) ── -->
+      <section class="card summary-card" aria-label="Monthly summary">
+        <h2 class="card-title">Monthly Summary</h2>
+
+        <div class="summary-controls">
+          <!-- Month picker — defaults to the current month -->
+          <input type="month" id="monthPicker" class="month-input" />
+        </div>
+
+        <p class="summary-total">
+          Spending for <span id="summaryMonthLabel">this month</span>:
+          <strong id="summaryTotal">$0.00</strong>
+        </p>
+      </section>
+
+      <!-- ── ROW 4 & 5: Pie Chart + Transaction List (side by side on desktop) ── -->
+      <div class="bottom-row">
+
+        <!-- LEFT: Pie Chart card -->
+        <section class="card chart-card" aria-label="Spending breakdown chart">
+          <h2 class="card-title">Spending by Category</h2>
+          <div class="chart-wrapper">
+            <canvas id="spendingChart" aria-label="Pie chart of spending by category"></canvas>
+          </div>
+          <!-- Shown when there is no data yet -->
+          <p id="chartEmpty" class="empty-state hidden">
+            No data to display yet. Add some transactions!
+          </p>
+        </section>
+
+        <!-- RIGHT: Transaction List card -->
+        <section class="card list-card" aria-label="Transaction list">
+          <div class="list-header">
+            <h2 class="card-title">Transactions</h2>
+
+            <!-- Sorting controls (optional feature B) -->
+            <div class="sort-controls">
+              <label for="sortSelect" class="sr-only">Sort by</label>
+              <select id="sortSelect" class="sort-select">
+                <option value="default">Sort: Default</option>
+                <option value="amount-asc">Amount ↑</option>
+                <option value="amount-desc">Amount ↓</option>
+                <option value="category">Category A–Z</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Transactions are injected here by JavaScript -->
+          <ul id="transactionList" class="transaction-list"></ul>
+
+          <!-- Shown when the list is empty -->
+          <div id="emptyState" class="empty-state">
+            <span class="empty-icon">🧾</span>
+            <p>No transactions yet. Add one above!</p>
+          </div>
+        </section>
+
+      </div><!-- /.bottom-row -->
+
+    </main>
+
+    <!-- ─────────────────────────── FOOTER ─────────────────────────────── -->
+    <footer class="app-footer">
+      <p>Expense &amp; Budget Visualizer · Data stored locally in your browser</p>
+    </footer>
+
+    <!-- Our single JavaScript file — loaded at the bottom so the DOM is ready -->
+    <script src="js/script.js"></script>
+  </body>
+</html>
